@@ -2,6 +2,5 @@
 
 . ./_200-headers.sh
 
-# Quotes: unquoted, ?* made the shell glob the folder, and a request without an argument let
-# cat read its standard input. basename is enough to forbid path traversal.
+# Quoted and basename'd: no globbing, no path traversal, no stdin read on an empty query.
 /usr/bin/cat "$(basename "${QUERY_STRING}")"

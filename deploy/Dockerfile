@@ -1,7 +1,6 @@
 FROM debian:trixie-slim
 
-# nginx-light is only a meta-package: since bookworm all of Debian ships the same binary,
-# realip and limit_req included. fortunes-off and fortunes-spam left main, so they are dropped.
+# nginx-light is a meta-package (same binary, realip and limit_req included); fortunes-off and fortunes-spam left main.
 RUN apt-get update && apt-get install -y --no-install-recommends \
       nginx fcgiwrap fortune-mod fortunes fortune-anarchism pwgen rig \
  && rm -rf /var/lib/apt/lists/*
