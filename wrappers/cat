@@ -2,6 +2,6 @@
 
 . ./_200-headers.sh
 
-# Guillemets : nu, ?* faisait globber le dossier, et une requête sans argument laissait
-# cat lire son entrée standard. basename suffit à interdire la remontée de chemin.
+# Quotes: unquoted, ?* made the shell glob the folder, and a request without an argument let
+# cat read its standard input. basename is enough to forbid path traversal.
 /usr/bin/cat "$(basename "${QUERY_STRING}")"
