@@ -36,7 +36,7 @@ docker run -d --name utils-web --restart unless-stopped --network utils \\
 docker exec kamal-proxy kamal-proxy deploy utils \\
   --target utils-web:8080 \\
   --host utils.philament.club \\
-  --health-check-path / $tls_flag
+  --health-check-path / $tls_flag --log-request-header Referer
 
 docker exec kamal-proxy kamal-proxy list
 EOF
